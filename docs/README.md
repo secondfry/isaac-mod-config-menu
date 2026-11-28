@@ -7,6 +7,7 @@ table. `ModConfigMenuData` initially points to its `MenuData` array.
 
 - [Config-backed settings][settings] covers `AddKeyboardSetting` and the other typed helpers.
 - [Menu structure and raw rows][rows] covers categories, tabs, `AddSetting`, callbacks, and row fields.
+- [Quick start][quick-start] builds a settings page with a toggle, a choice, a slider, and persistence.
 - [Runtime and compatibility][runtime] covers focus, visibility, persistence, input, screen,
   rendering, file paths, globals, and deprecated members.
 
@@ -39,6 +40,7 @@ argument shifting, registration, key names, and saves. The [dependent tests][dep
 exercise installed EID, MinimapAPI, and Completion Marks code.
 
 [rows]: menu-rows.md
+[quick-start]: quick-start.md
 [settings]: settings.md
 [runtime]: runtime.md
 [api-tests]: ../tests/test_api.lua

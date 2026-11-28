@@ -10,34 +10,10 @@ directly. The registry functions handle creating the intermediate tables for you
 
 ## Registry methods
 
-- `AddSetting(category, [subcategory,] row)` — Appends and returns the supplied row table. Creates the
-  category and tab if needed.
-- `AddSpace(category, [subcategory])` — Adds and returns a `SPACE` row.
-- `AddText(category, [subcategory,] text, [color])` — Adds and returns a `TEXT` row with
-  `NoCursorHere = true`.
-- `AddTitle(category, [subcategory,] text, [color])` — Adds and returns a `TITLE` row with
-  `NoCursorHere = true`.
-- `GetCategoryIDByName(name)` — Category index or `nil`. An existing numeric index resolves to itself.
-- `GetSubcategoryIDByName(category, subcategory)` — Tab index or `nil`, including when the category is
-  missing.
-- `RemoveCategory(name)` — Removes the category and its rows. Returns whether a category was removed.
-- `RemoveSetting(category, [subcategory,] key)` — Removes the last row whose `Attribute` equals `key`, or the
-  last matching `Display` if no attribute matches. Returns whether a row was removed.
-- `RemoveSubcategory(category, subcategory)` — Removes the tab and its rows. Returns whether a tab was
-  removed.
-- `SetCategoryInfo(name, info)` — Sets help text through `UpdateCategory` and creates the category if needed.
-  Returns `nil`.
-- `UpdateCategory(name, [data])` — Creates or updates the category. A supplied `data.Name` takes precedence.
-  Copies truthy `Info` and `IsOld`. `IsOld` uses the warning color for the category help text. Returns `nil`.
-- `UpdateSubcategory(category, subcategory, [data])` — Creates either level as needed. Applies supplied `Name`
-  and non-`nil` `Info`. Returns `nil`.
-
-Omit the tab or pass `nil` to use `Uncategorized` when adding or removing rows. A category with
-only this tab opens straight into its options. `AddText` and `AddTitle` take a string or display
-function. With no fourth argument and a third argument that is neither string nor function,
-they interpret the second argument as the text and the third as the color. `RemoveSetting`
-compares the `Display` field itself, without calling it. Registry removal only edits menu rows.
-Helper values and defaults in `Config` and `ConfigDefault` stay available.
+The category name appears in the list on the left, and its subcategories appear as tabs above the
+options. Omit the tab or pass `nil` to use `Uncategorized` when adding or removing rows. A category
+with only this tab opens straight into its options. Removing registry entries leaves helper values
+and defaults in `Config` and `ConfigDefault` available.
 
 TimeMachine Fixed looks up and rebuilds a category. Stats+ removes and recreates its category,
 then adds labels, spacing, and custom rows. ReHUD registers custom rows that edit its own settings.
@@ -45,6 +21,128 @@ See the [registry implementation][registry] and [dependent tests][dependent-test
 
 [registry]: ../scripts/registry.lua
 [dependent-tests]: ../tests/test_dependents.lua
+
+### `AddSetting`
+
+`AddSetting(category, [subcategory,] row)`
+
+Appends and returns the supplied [row table][setting-row]. Creates the category and tab if needed.
+
+[setting-row]: #row-fields
+
+### `AddSpace`
+
+`AddSpace(category, [subcategory])`
+
+Adds and returns a `SPACE` row.
+
+### `AddText`
+
+`AddText(category, [subcategory,] text, [color])`
+
+Adds and returns a `TEXT` row with `NoCursorHere = true`. Pass a string or [display function][text-display]
+for `text`. If the fourth argument is `nil` and the third argument is neither a string nor a function,
+the second argument supplies the text and the third supplies the color. This supports calls such as
+`AddText(category, text)` and `AddText(category, text, {1, 1, 1})`.
+
+[text-display]: #row-fields
+
+### `AddTitle`
+
+`AddTitle(category, [subcategory,] text, [color])`
+
+Adds and returns a `TITLE` row with `NoCursorHere = true`. Its arguments follow [AddText][addtext].
+
+[addtext]: #addtext
+
+### `GetCategoryIDByName`
+
+`GetCategoryIDByName(name)`
+
+Returns the category index or `nil`. An existing numeric index resolves to itself.
+
+### `GetSubcategoryIDByName`
+
+`GetSubcategoryIDByName(category, subcategory)`
+
+Returns the tab index or `nil`, including when the category is missing.
+
+### `RemoveCategory`
+
+`RemoveCategory(name)`
+
+Removes the category and its rows. Returns whether a category was removed.
+
+### `RemoveSetting`
+
+`RemoveSetting(category, [subcategory,] key)`
+
+Removes the last row whose `Attribute` equals `key`, or the last matching `Display` if no attribute
+matches. It compares the `Display` field itself, without calling it. Returns whether a row was removed.
+
+### `RemoveSubcategory`
+
+`RemoveSubcategory(category, subcategory)`
+
+Removes the tab and its rows. Returns whether a tab was removed.
+
+### `SetCategoryInfo`
+
+`SetCategoryInfo(name, info)`
+
+Sets help text through [UpdateCategory][update-category] and creates the category if needed. Returns `nil`.
+
+[update-category]: #updatecategory
+
+### `UpdateCategory`
+
+`UpdateCategory(name, [data])`
+
+Creates or updates the category. A supplied `data.Name` takes precedence. Copies truthy `Info` and `IsOld`
+from the [category fields][category-fields]. `IsOld` uses the warning color for the category help text.
+Returns `nil`.
+
+[category-fields]: #menudata-shape
+
+### `UpdateSubcategory`
+
+`UpdateSubcategory(category, subcategory, [data])`
+
+Creates either level as needed. Applies supplied `Name` and non-`nil` `Info` from the [tab fields][tab-fields].
+Returns `nil`.
+
+[tab-fields]: #menudata-shape
+
+## MenuData shape
+
+The nested table shows how a category contains tabs and how each tab contains rows. Pass an individual
+row to [AddSetting][add-setting] and the registry creates the enclosing tables as needed.
+
+```lua
+local menuData = {
+    {
+        Info = "Shown while the category is focused.", -- Optional category help text
+        Name = "Example Mod", -- Category name
+        Subcategories = {
+            {
+                Info = "Shown while the tab is focused.", -- Optional tab help text
+                Name = "General", -- Tab name
+                Options = {
+                    { Display = "Welcome", NoCursorHere = true, Type = menu.OptionType.TEXT },
+                },
+            },
+        },
+    },
+}
+```
+
+The optional category field `IsOld` controls its help text color. Use `Name`, `Info`, and `IsOld` in
+category updates and `Name` and `Info` in tab updates. Add rows through the registry methods. See
+the [row fields][shape-row-fields] and [callbacks][shape-row-callbacks] for an editable row's options.
+
+[add-setting]: #addsetting
+[shape-row-fields]: #row-fields
+[shape-row-callbacks]: #row-callbacks
 
 ## Option types
 

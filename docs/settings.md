@@ -143,6 +143,15 @@ display labels and use the same argument detection as boolean proxies.
 menu.AddNumberSetting("Example Mod", "opacity", 0, 10, 7, "Overlay opacity")
 ```
 
+For a list of named choices, use an integer step of `1` and a table of labels keyed by stored value.
+The following row stores `2` by default and displays `Overlay detail: Standard`. Include the help
+string after the proxy table so the helper recognizes its proxy argument.
+
+```lua
+menu.AddNumberSetting("Example Mod", "overlayDetail", 1, 3, 1, 2, "Overlay detail",
+    { [1] = "Compact", [2] = "Standard", [3] = "Detailed" }, "Choose how much detail the overlay shows.")
+```
+
 ## `AddScrollSetting`
 
 ```text

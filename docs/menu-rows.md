@@ -83,8 +83,9 @@ where `N` is digits, can position the slider within display text.
   either. Category and tab `Info` work the same way.
 - `Maximum` — Upper bound for a number row.
 - `Minimum` — Lower bound for a number row.
-- `ModifyBy` — Number step, which defaults to `1`. Integer steps round down, and fractional steps round
-  to three decimal places.
+- `ModifyBy` — Number step, which defaults to `1`. After adding or subtracting the step, the menu rounds
+  the resulting value down for an integer step or to three decimal places for a fractional step. It then
+  applies the bounds. With a step of `1` and bounds of `0` to `10`, pressing Right at `1.75` gives `2`.
 - `NoCursorHere` — Boolean or zero-argument getter. Makes a drawn row non-selectable.
 - `NoLoopFromMaxMin` — Clamp a number at its bounds. By default it wraps between bounds.
 - `NoUnbind` — Back or Left in a keybind popup uses `Default` instead of clearing. Otherwise a scalar

@@ -8,8 +8,13 @@ rows visually. All tabs under one category share the same attribute namespace.
 
 Use string category, tab, and attribute names for interoperable calls and stable save keys. Keep
 the category and attribute stable when changing the label shown to players. Read from `menu.Config`
-when using a value because loading a save replaces that table. To add a side effect to a helper
-row, wrap and call its existing `OnChange` first, as [YAMCM's own rows][builtin] do.
+when using a value because loading a save replaces that table.
+
+To apply a side effect when the player edits a helper row, wrap its `OnChange` and call the existing
+handler first, as [YAMCM's own rows][builtin] do. Registration and save loading update the value
+directly in `Config`, bypassing the callback. If your mod needs to apply the value immediately,
+read the current `menu.Config` and apply it after registration and again after YAMCM loads the
+active slot at game start.
 
 The signatures below use brackets for optional arguments. Every helper decides whether the tab
 slot exists by testing whether argument 3 is a string. With a string label and an omitted default,

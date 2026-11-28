@@ -10,9 +10,6 @@ Press **L** (keyboard) or click the **right stick** (gamepad) in a cleared room 
 
 ## Compatibility
 
-See the [API reference][api] for mod integration, raw rows, and Config-backed helpers such as
-`AddKeyboardSetting`.
-
 The metadata name starts with a space so the game loads it before the mods that look for the menu at their own load.
 
 - Globals `MCM` and `ModConfigMenu` hold one API table; `ScreenHelper`, `InputHelper` and `FilepathHelper` point at the same table, and `require("scripts.modconfig")` returns it. `ModConfigMenuData` is `MenuData`. Deprecated `ModConfigMenuController`, `ModConfigMenuKeyboardToString`, `ModConfigMenuControllerToString`, `ModConfigMenuPopupGfx` and `ModConfigMenuOptionType` still forward, with a notice. `Controller` is created when absent.
@@ -26,8 +23,6 @@ The metadata name starts with a space so the game loads it before the mods that 
 - Not built: the original's custom-callback system (`AddCustomCallback`, SaveHelper, `MCM_POST_MODIFY_SETTING`), which none of the dependents checked (EID, MinimapAPI, Stats+, Completion Marks and others) use, and translation functions: EID and TimeMachine call them only when `i18n` is "Chinese", and this menu leaves it unset.
 
 Settings are saved per save slot in `data/config menu/saveN.dat`; nothing is migrated from the original's data folder.
-
-[api]: docs/README.md
 
 ## Tests
 

@@ -10,8 +10,8 @@ Press **L** (keyboard) or click the **right stick** (gamepad) in a cleared room 
 
 ## Compatibility
 
-See the [API reference][api] for mod integration, raw rows, and Config-backed helpers such as
-`AddKeyboardSetting`.
+Use the [quick start][quick-start] to build a settings page. See the [API reference][api] for raw
+rows, runtime helpers, and Config-backed settings such as `AddKeyboardSetting`.
 
 The metadata name starts with a space so the game loads it before the mods that look for the menu at their own load.
 
@@ -28,6 +28,7 @@ The metadata name starts with a space so the game loads it before the mods that 
 Settings are saved per save slot in `data/config menu/saveN.dat`; nothing is migrated from the original's data folder.
 
 [api]: docs/README.md
+[quick-start]: docs/quick-start.md
 
 ## Tests
 

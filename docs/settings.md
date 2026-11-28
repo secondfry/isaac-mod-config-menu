@@ -26,11 +26,12 @@ menu.AddKeyboardSetting(category, [subcategory,] attribute, [defaultKey,]
     displayText, [showDevice,] [info, [color]]) --> row
 ```
 
+- `color` uses the [raw row `Color` format][fields].
 - `defaultKey` is a numeric `Keyboard.KEY_*` code. Omit it or pass `-1` for an unbound default.
 - `displayText` is the label prefix. A bound key displays as `Toggle overlay: G`, an unbound key
   as `Toggle overlay: None`. A numeric code with no key name displays as `Unknown key`.
+- `info` uses the [raw row `Info` format][fields].
 - `showDevice` is an optional boolean. `true` appends ` (keyboard)` to the row label.
-- `info` and `color` use the [raw row field formats][fields].
 
 YAMCM recognizes a subcategory when the third argument is a string. After that shift, it recognizes
 the default only if it is a number and `showDevice` only if it is a boolean. For example,

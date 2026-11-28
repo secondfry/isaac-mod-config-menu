@@ -5,8 +5,8 @@ YAMCM exposes the Mod Config Menu API to Lua mods in vanilla Repentance+. Use do
 refer to the same table when YAMCM owns the menu. `require("scripts.modconfig")` also returns that
 table. `ModConfigMenuData` initially points to its `MenuData` array.
 
-- [Menu structure and raw rows][rows] covers categories, tabs, `AddSetting`, callbacks, and row fields.
 - [Config-backed settings][settings] covers `AddKeyboardSetting` and the other typed helpers.
+- [Menu structure and raw rows][rows] covers categories, tabs, `AddSetting`, callbacks, and row fields.
 - [Runtime and compatibility][runtime] covers focus, visibility, persistence, input, screen,
   rendering, file paths, globals, and deprecated members.
 

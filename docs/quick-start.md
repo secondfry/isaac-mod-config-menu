@@ -97,7 +97,7 @@ The style row uses a numeric index for menu navigation and stores the selected n
 When rendering an overlay, your mod can use `settings.opacity / 10` for alpha. The example
 provides the settings page and leaves rendering to the mod.
 
-The registration guard keeps rows from being added again on Continue. Registration retries at
+The registration guard keeps rows from being added again at each game start. Registration retries at
 game start if the menu was missing at mod load. Each load resets to defaults before applying
 valid saved fields, so an empty slot starts fresh. Try changing the values, then use Exit &
 Continue to check that they were restored.

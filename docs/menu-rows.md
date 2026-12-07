@@ -122,6 +122,7 @@ row to [AddSetting][add-setting] and the registry creates the enclosing tables a
 local menuData = {
     {
         Info = "Shown while the category is focused.", -- Optional category help text
+        IsOld = false, -- Optional: true draws the category help text in the warning color
         Name = "Example Mod", -- Category name
         Subcategories = {
             {
@@ -136,9 +137,7 @@ local menuData = {
 }
 ```
 
-The optional category field `IsOld` controls its help text color. Use `Name`, `Info`, and `IsOld` in
-category updates and `Name` and `Info` in tab updates. Add rows through the registry methods. See
-the [row fields][shape-row-fields] and [callbacks][shape-row-callbacks] for an editable row's options.
+Add rows through the registry methods. See the [row fields][shape-row-fields] and [callbacks][shape-row-callbacks] for an editable row's options.
 
 [add-setting]: #addsetting
 [shape-row-fields]: #row-fields
